@@ -1,45 +1,45 @@
-# Sistema de Treinos (PHP + MySQL)
+# Training Manager (PHP + MySQL)
 
-Aplicação web para gerenciar **treinos** e **modalidades esportivas**, com cadastro e login de usuários, atletas e administradores. Projeto do 3º trimestre de Desenvolvimento Web.
+A web application to manage **training sessions** and **sports modalities**, with registration and login for users, athletes and administrators. Third-term Web Development project.
 
-## Tecnologias
+## Tech stack
 
 PHP (PDO), MySQL, HTML.
 
-## Funcionalidades
+## Features
 
-- Cadastro e login de usuários, atletas e administradores.
-- Senhas com `password_hash` / `password_verify`.
-- Consultas com **prepared statements** (protege contra SQL Injection).
-- CRUD de **treinos** (título, modalidade, local, horário) e de **modalidades**.
-- Painéis separados para usuário, atleta e administrador.
-- Exclusão de conta.
+- Registration and login for users, athletes and administrators.
+- Passwords handled with `password_hash` / `password_verify`.
+- Queries use **prepared statements** (protection against SQL injection).
+- CRUD for **training sessions** (title, modality, location, time) and **modalities**.
+- Separate dashboards for user, athlete and administrator.
+- Account deletion.
 
-## Como executar
+## Getting started
 
-1. Instale o **XAMPP** (Apache + MySQL + PHP).
-2. Copie a pasta `projeto/` para `htdocs/`.
-3. Crie o banco executando o conteúdo de `database.sql` (no phpMyAdmin ou pelo terminal).
-4. Copie `db.example.php` para `db.php` e preencha seus dados de conexão.
-5. Acesse `http://localhost/projeto/`.
+1. Install **XAMPP** (Apache + MySQL + PHP).
+2. Copy the `projeto/` folder to `htdocs/`.
+3. Create the database by running the contents of `database.sql` (in phpMyAdmin or from the terminal).
+4. Copy `db.example.php` to `db.php` and fill in your connection details.
+5. Open `http://localhost/projeto/`.
 
-## Estrutura do banco
+## Database structure
 
-`users`, `adm`, `atleta`, `modalidades` e `treinos` (script em `database.sql`).
+`users`, `adm`, `atleta`, `modalidades` and `treinos` (script in `database.sql`).
 
-## Problemas conhecidos e melhorias planejadas
+## Known issues and planned improvements
 
-Este projeto foi feito para aprendizado e tem falhas que estou documentando de propósito:
+This project was built for learning and has flaws that I am documenting on purpose:
 
-- [x] **Autenticação (corrigido):** antes, o usuário era gravado na sessão *antes* de a senha ser verificada, o que permitia acessar páginas protegidas sem login válido. Agora a sessão só é criada depois do `password_verify`, com `session_regenerate_id`.
-- [ ] Controle de acesso por tipo de conta: hoje qualquer usuário logado enxerga as páginas de treinos e modalidades.
-- [ ] Código de acesso de administrador fixo no código-fonte. Substituir por papéis (roles) no banco.
-- [x] Corrigido um erro de sintaxe em `novoTreino.php`, que impedia a página de criar treino de abrir. A lista de modalidades agora vem de uma consulta simples ao banco.
-- [ ] Tela de editar treino com modalidades fixas no código (Futebol, Natação...); buscar do banco.
-- [ ] Páginas do painel admin ainda sem implementação: gerenciar usuários, relatórios e configurações.
-- [ ] Proteger formulários contra CSRF e escapar saídas contra XSS.
-- [x] A senha e o hash não são mais guardados na sessão.
+- [x] **Authentication (fixed):** the username used to be stored in the session *before* the password was checked, which allowed access to protected pages without a valid login. The session is now created only after `password_verify`, using `session_regenerate_id`.
+- [ ] Role-based access control: any logged-in user can currently see the training and modality pages.
+- [ ] Hard-coded administrator access code in the source. Replace it with roles stored in the database.
+- [x] Fixed a syntax error in `novoTreino.php` that stopped the "new training" page from opening. The modality list now comes from a simple database query.
+- [ ] The edit-training screen has hard-coded modalities (Football, Swimming...); load them from the database.
+- [ ] Admin dashboard pages not yet implemented: manage users, reports and settings.
+- [ ] Protect forms against CSRF and escape output against XSS.
+- [x] The password and its hash are no longer stored in the session.
 
-## Autor
+## Author
 
 **Carlos Augusto Lima da Silva** — [github.com/carlosaugusto-07](https://github.com/carlosaugusto-07)
